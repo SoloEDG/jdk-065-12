@@ -1,4 +1,4 @@
-import { Aperture, Download, Pause, Play } from 'lucide-react';
+import { Aperture, Download, Pause, Play, Wrench } from 'lucide-react';
 import { TilePalette } from '../features/tiles';
 import { SeamPanel } from '../features/matching';
 import { GrowthPanel } from '../features/growth';
@@ -6,10 +6,10 @@ import { ReplacementPanel } from '../features/replacement';
 import { DisplayPanel,PatternCanvas } from '../features/exhibition';
 import { useWorkshop } from './useWorkshop';
 
-export function Workspace() {
+export function Workspace({ onOpenRework }: { onOpenRework?: () => void }) {
   const m=useWorkshop();
   return <main className="workspace">
-    <header className="masthead"><div className="identity"><Aperture size={32}/><div><p>APERIODIC / PATTERN ATELIER</p><h1>无周期 <span>准晶镶嵌图案工坊</span></h1></div></div><div className="formula"><strong>φ</strong><span>1.618033…<small>黄金比例</small></span></div></header>
+    <header className="masthead"><div className="identity"><Aperture size={32}/><div><p>APERIODIC / PATTERN ATELIER</p><h1>无周期 <span>准晶镶嵌图案工坊</span></h1></div></div><div className="masthead-actions">{onOpenRework && <button className="rework-entry" onClick={onOpenRework}><Wrench size={15}/>现场返工规划</button>}<div className="formula"><strong>φ</strong><span>1.618033…<small>黄金比例</small></span></div></div></header>
     <div className="workbench">
       <aside className="left"><TilePalette kind={m.kind} choose={m.setKind} counts={m.available}/><GrowthPanel generation={m.state.generation} count={m.state.placed.length} total={m.state.stock.length} add={m.add} fill={m.fill} reset={m.reset} setGeneration={m.generation}/><SeamPanel tiles={m.state.placed} marks={m.appearance.marks} setMarks={marks=>m.setAppearance({...m.appearance,marks})}/></aside>
       <section className="drawing"><div className="drawing-title"><strong>十重对称 · 黄金三角形</strong><span>{m.state.placed.length} 块 / 深度 {m.state.generation}</span></div>
